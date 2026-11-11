@@ -14,7 +14,7 @@ THEMES = {
     "dark": dict(a="#0d1117", b="#132a4a", ln="#30363d", fg="#f0f6fc", mu="#a5b8cc", bl="#58a6ff", gr="#3fb950", am="#d29922"),
     "light": dict(a="#ffffff", b="#dbeafe", ln="#d0d7de", fg="#1f2328", mu="#4d5763", bl="#0969da", gr="#1a7f37", am="#9a6700"),
 }
-H = 312
+H = 412
 
 
 def get(url, auth=False):
@@ -59,30 +59,30 @@ def text(x, y, s, size, color, weight=400, anchor="start"):
 def render(t, s, counts):
     cur, best = s["currentStreak"], s["longestStreak"]
     ratio = cur["length"] / best["length"] if best["length"] else 0
-    r, cy = 46, 126
+    r, cy = 56, 158
     circ = 2 * 3.14159265 * r
     b = [f'<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{t["a"]}"/><stop offset="1" stop-color="{t["b"]}"/></linearGradient></defs>',
          f'<rect x=".5" y=".5" width="879" height="{H - 1}" rx="16" fill="url(#g)" stroke="{t["ln"]}"/>',
-         f'<path d="M38 40h5l4-11 6 20 4-9h3" fill="none" stroke="{t["bl"]}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>',
-         text(72, 48, "GitHub activity", 22, t["fg"], 700)]
+         f'<path d="M38 50h5l4-11 6 20 4-9h3" fill="none" stroke="{t["bl"]}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>',
+         text(72, 58, "GitHub activity", 22, t["fg"], 700)]
     for x, num, label, sub in ((170, s["totalContributions"], "Total contributions", f"Since {day(s['firstContribution'])}"),
                                (710, best["length"], "Longest streak", span(best))):
-        b += [text(x, 130, f"{num:,}", 36, t["fg"], 700, "middle"), text(x, 162, label, 17, t["fg"], 600, "middle"),
-              text(x, 186, sub, 14, t["mu"], 400, "middle")]
+        b += [text(x, 172, f"{num:,}", 40, t["fg"], 700, "middle"), text(x, 210, label, 18, t["fg"], 600, "middle"),
+              text(x, 238, sub, 15, t["mu"], 400, "middle")]
     for x in (305, 575):
-        b.append(f'<line x1="{x}" y1="92" x2="{x}" y2="190" stroke="{t["ln"]}"/>')
-    b.append(f'<circle cx="440" cy="{cy}" r="{r}" fill="none" stroke="{t["ln"]}" stroke-width="6"/>')
+        b.append(f'<line x1="{x}" y1="118" x2="{x}" y2="246" stroke="{t["ln"]}"/>')
+    b.append(f'<circle cx="440" cy="{cy}" r="{r}" fill="none" stroke="{t["ln"]}" stroke-width="7"/>')
     if ratio:
-        b.append(f'<circle cx="440" cy="{cy}" r="{r}" fill="none" stroke="{t["am"]}" stroke-width="6" stroke-linecap="round" '
+        b.append(f'<circle cx="440" cy="{cy}" r="{r}" fill="none" stroke="{t["am"]}" stroke-width="7" stroke-linecap="round" '
                  f'stroke-dasharray="{circ * ratio:.1f} {circ:.1f}" transform="rotate(-90 440 {cy})"/>')
-    b += [text(440, cy + 6, f"{cur['length']:,}", 30, t["fg"], 700, "middle"),
-          text(440, cy + 26, "day" if cur["length"] == 1 else "days", 13, t["mu"], 400, "middle"),
-          text(440, 200, "Current streak", 17, t["am"], 650, "middle"),
-          f'<line x1="38" y1="222" x2="842" y2="222" stroke="{t["ln"]}"/>']
+    b += [text(440, cy + 8, f"{cur['length']:,}", 36, t["fg"], 700, "middle"),
+          text(440, cy + 32, "day" if cur["length"] == 1 else "days", 14, t["mu"], 400, "middle"),
+          text(440, 252, "Current streak", 18, t["am"], 650, "middle"),
+          f'<line x1="38" y1="284" x2="842" y2="284" stroke="{t["ln"]}"/>']
     for i, (label, num) in enumerate(counts):
         x = 38 + i * 210
-        b += [f'<rect x="{x}" y="240" width="28" height="4" rx="2" fill="{t["bl"]}"/>',
-              text(x, 272, f"{num:,}", 24, t["fg"], 700), text(x, 294, label, 15, t["mu"])]
+        b += [f'<rect x="{x}" y="312" width="28" height="4" rx="2" fill="{t["bl"]}"/>',
+              text(x, 352, f"{num:,}", 28, t["fg"], 700), text(x, 380, label, 16, t["mu"])]
     return (f'<svg xmlns="http://www.w3.org/2000/svg" width="880" height="{H}" viewBox="0 0 880 {H}" role="img" '
             f'aria-label="GitHub activity" font-family="{FONT}">' + "".join(b) + "</svg>\n")
 
@@ -97,7 +97,7 @@ def main():
               ("issues opened", count("issues", "is:issue")), ("years on GitHub", years)]
     panels = {name: render(theme, s, counts) for name, theme in THEMES.items()}
     for name, svg in panels.items():
-        (OUT / f"activity-{name}.svg").write_text(svg, encoding="utf-8")
+        (OUT / f"activity-panel-{name}.svg").write_text(svg, encoding="utf-8")
 
 
 if __name__ == "__main__":
