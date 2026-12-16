@@ -7,13 +7,15 @@
 
 <table>
 <tr>
-<td colspan="4"><img align="right" alt="Profile views" src="https://komarev.com/ghpvc/?username=saboonikhil&label=Views&color=2F81F7&style=flat-square" /><b>🛡️ Trust is built in</b><br /><sub>The more software acts on its own, the tighter its boundaries should be.</sub></td>
+<td colspan="2"><img align="right" alt="Profile views" src="https://komarev.com/ghpvc/?username=saboonikhil&label=Views&color=2F81F7&style=flat-square" /><b>🛡️ Trust is built in</b><br />The more software acts on its own, the tighter its boundaries should be.</td>
 </tr>
 <tr>
-<td width="25%" valign="top" align="center"><b>Least access</b><br /><sub>Delegated accounts get <a href="https://github.com/zeitgeistpm/zeitgeist/pull/1343">only the calls they need</a>.</sub></td>
-<td width="25%" valign="top" align="center"><b>Contained uploads</b><br /><sub>Files are type-checked, size-capped and <a href="https://github.com/saboonikhil/kahwa/blob/main/src/config/workflowUploads.ts">kept inside their folder</a>.</sub></td>
-<td width="25%" valign="top" align="center"><b>Rehearse first</b><br /><sub>Replies can be <a href="https://github.com/saboonikhil/kahwa/blob/main/src/server.ts">dry-run</a> before they reach anyone.</sub></td>
-<td width="25%" valign="top" align="center"><b>Leave a trail</b><br /><sub>Workflows <a href="https://github.com/saboonikhil/kahwa/blob/main/src/services/workflowInboundAutomation.ts">log why they acted or held back</a>.</sub></td>
+<td width="50%" valign="top"><b><a href="https://github.com/zeitgeistpm/zeitgeist/pull/1343">Least access</a></b> · Delegated accounts get only the calls they need.</td>
+<td width="50%" valign="top"><b><a href="https://github.com/saboonikhil/kahwa/blob/main/src/config/workflowUploads.ts">Safe uploads</a></b> · Files are checked, capped and kept in their folder.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><b><a href="https://github.com/saboonikhil/kahwa/blob/main/src/server.ts">Rehearse first</a></b> · Replies can be tested before anyone sees them.</td>
+<td width="50%" valign="top"><b><a href="https://github.com/saboonikhil/kahwa/blob/main/src/services/workflowInboundAutomation.ts">Leave a trail</a></b> · Workflows log why they acted or held back.</td>
 </tr>
 </table>
 
