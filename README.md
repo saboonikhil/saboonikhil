@@ -47,17 +47,7 @@
 </details>
 
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://github-profile-summary-cards.vercel.app/api/cards/stats?username=saboonikhil&theme=github_dark" />
-    <img src="https://github-profile-summary-cards.vercel.app/api/cards/stats?username=saboonikhil&theme=github" alt="GitHub stats" />
-  </picture>
-</p>
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-streak-stats.herokuapp.com/?user=saboonikhil&theme=dark&hide_border=true" />
-    <img src="https://github-readme-streak-stats.herokuapp.com/?user=saboonikhil&theme=default&hide_border=true" alt="GitHub streak stats" />
-  </picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/activity-dark.svg" /><img width="100%" src="assets/activity-light.svg" alt="GitHub activity: total contributions, current and longest streak, public commits, pull requests and issues opened, and years on GitHub." /></picture>
 </p>
 
 <p align="center"><img width="1" height="1" alt="" src="https://komarev.com/ghpvc/?username=saboonikhil&style=pixel" /></p>

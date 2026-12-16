@@ -1,8 +1,8 @@
-name: Update profile views
+name: Update profile views and activity
 
 on:
   schedule:
-    - cron: "17 3 * * 1"
+    - cron: "17 3 * * *"
   workflow_dispatch:
 
 permissions:
@@ -14,13 +14,26 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - name: Refresh the count in the trust banner
+        id: views
+        continue-on-error: true
         run: |
           count=$(curl -fsSL --retry 3 'https://komarev.com/ghpvc/?username=saboonikhil' \
             | grep -oE '>[0-9][0-9.,kKmM]*</text>' | tail -n 1 | sed -E 's/[><]|\/text//g')
           if [ -z "$count" ]; then echo "Could not read the view count"; exit 1; fi
           sed -i -E "s#(id=\"views\"[^>]*>)[^<]*#\1${count} views#" assets/trust-panel-*.svg
+      - name: Refresh the activity panel
+        id: stats
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 .github/scripts/update_stats.py
+      - name: Commit changes
+        run: |
           if git diff --quiet; then exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -am "Refresh profile view count."
+          git commit -am "Refresh profile stats."
           git push
+      - name: Report failed refreshes
+        if: steps.views.outcome == 'failure' || steps.stats.outcome == 'failure'
+        run: exit 1
