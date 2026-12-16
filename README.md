@@ -14,14 +14,14 @@
 </p>
 
 <details>
-<summary><b>The stories behind them</b></summary>
+<summary><picture><source media="(prefers-color-scheme: dark)" srcset="assets/toggle-stories-dark.svg" /><img align="middle" width="97%" src="assets/toggle-stories-light.svg" alt="See how these were built" /></picture></summary>
 <br />
 <p align="center"><a href="https://github.com/saboonikhil/zeitgeist-subsquid/tree/main/scripts/validate"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/story-indexer-dark.svg" /><img width="100%" src="assets/story-indexer-light.svg" alt="How the indexer held up for years. Pipeline: Chain events, Decode by version, Batch in memory, PostgreSQL, GraphQL API, Apps &amp; alerts. Reconciliation scripts compare every indexed balance with the chain. A payout bot checks each deposit, pays an account once, and stops at a daily cap. The pipeline handles 20+ runtime versions, survived the FireSquid and ArrowSquid migrations, and its alerts skip repeats." /></picture></a></p>
 <p align="center"><a href="https://github.com/zeitgeistpm/zeitgeist-subsquid/pull/408"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/story-rollback-dark.svg" /><img width="50%" src="assets/story-rollback-light.svg" alt="The rollback story, 2023. Balance changes collect in memory and are written once per batch. Jun 19: Shipped. Batched token writes. Jun 20: Reverted. Pulled it the next day. Jul 2: Shipped again. Saved balances earlier." /></picture></a><a href="https://github.com/saboonikhil/kahwa/blob/main/src/services/workflowInboundAutomation.ts"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/story-kahwa-dark.svg" /><img width="50%" src="assets/story-kahwa-light.svg" alt="Inside Kahwa. When it replies: Only one-to-one chats, 30 quiet seconds first, At most once per 5 minutes, No replies to old backlog. How it stays up: Retries with backoff, Restores itself on boot, Streams chats as they load, Backs off after a failed sync." /></picture></a></p>
 <p align="center"><a href="https://github.com/saboonikhil/Drag-API"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/also-drag-dark.svg" /><img width="50%" src="assets/also-drag-light.svg" alt="Also built: Drag. Ride booking for riders and operators." /></picture></a><a href="https://github.com/zeitgeistpm/tools"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/also-sdk-dark.svg" /><img width="50%" src="assets/also-sdk-light.svg" alt="Also built: Zeitgeist SDK. Client libraries kept in step with the chain." /></picture></a></p>
 
 <details>
-<summary><b>Source links</b></summary>
+<summary><picture><source media="(prefers-color-scheme: dark)" srcset="assets/toggle-links-dark.svg" /><img align="middle" width="97%" src="assets/toggle-links-light.svg" alt="Browse the source links" /></picture></summary>
 <br />
 <p><b>Indexer</b><br />
 <a href="https://github.com/zeitgeistpm/zeitgeist-subsquid/pull/397"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/links/indexer-payout-bot-dark.svg" /><img height="36" src="assets/links/indexer-payout-bot-light.svg" alt="Payout bot" /></picture></a>
