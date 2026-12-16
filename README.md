@@ -21,16 +21,28 @@
 <p align="center"><a href="https://github.com/saboonikhil/Drag-API"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/also-drag-dark.svg" /><img width="50%" src="assets/also-drag-light.svg" alt="Also built: Drag. Ride booking for riders and operators." /></picture></a><a href="https://github.com/zeitgeistpm/tools"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/also-sdk-dark.svg" /><img width="50%" src="assets/also-sdk-light.svg" alt="Also built: Zeitgeist SDK. Client libraries kept in step with the chain." /></picture></a></p>
 
 <details>
-<summary>Source links</summary>
-
-Indexer: [payout bot](https://github.com/zeitgeistpm/zeitgeist-subsquid/pull/397) · [batching](https://github.com/zeitgeistpm/zeitgeist-subsquid/pull/352) · [first attempt](https://github.com/zeitgeistpm/zeitgeist-subsquid/pull/399) · [revert](https://github.com/zeitgeistpm/zeitgeist-subsquid/pull/404) · [FireSquid](https://github.com/zeitgeistpm/zeitgeist-subsquid/pull/166) · [ArrowSquid](https://github.com/zeitgeistpm/zeitgeist-subsquid/pull/478) · [alerts](https://github.com/zeitgeistpm/zeitgeist-subsquid/pull/372)
-
-Kahwa: [session handling](https://github.com/saboonikhil/kahwa/blob/main/src/services/whatsappLinkService.ts)
-
-Safeguards: [permissions](https://github.com/zeitgeistpm/zeitgeist/pull/1343) · [uploads](https://github.com/saboonikhil/kahwa/blob/main/src/config/workflowUploads.ts) · [dry runs](https://github.com/saboonikhil/kahwa/blob/main/src/server.ts) · [logs](https://github.com/saboonikhil/kahwa/blob/main/src/services/workflowInboundAutomation.ts)
-
-More repos: [Drag rider](https://github.com/saboonikhil/Drag-User) · [Drag operator](https://github.com/saboonikhil/Drag-Partner) · [sdk-next](https://github.com/zeitgeistpm/sdk-next) · [ui](https://github.com/zeitgeistpm/ui)
-
+<summary><b>Source links</b></summary>
+<br />
+<p><b>Indexer</b><br />
+<a href="https://github.com/zeitgeistpm/zeitgeist-subsquid/pull/397"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/links/indexer-payout-bot-dark.svg" /><img height="36" src="assets/links/indexer-payout-bot-light.svg" alt="Payout bot" /></picture></a>
+<a href="https://github.com/zeitgeistpm/zeitgeist-subsquid/pull/352"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/links/indexer-batching-dark.svg" /><img height="36" src="assets/links/indexer-batching-light.svg" alt="Batching" /></picture></a>
+<a href="https://github.com/zeitgeistpm/zeitgeist-subsquid/pull/399"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/links/indexer-first-attempt-dark.svg" /><img height="36" src="assets/links/indexer-first-attempt-light.svg" alt="First attempt" /></picture></a>
+<a href="https://github.com/zeitgeistpm/zeitgeist-subsquid/pull/404"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/links/indexer-revert-dark.svg" /><img height="36" src="assets/links/indexer-revert-light.svg" alt="Revert" /></picture></a>
+<a href="https://github.com/zeitgeistpm/zeitgeist-subsquid/pull/166"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/links/indexer-firesquid-dark.svg" /><img height="36" src="assets/links/indexer-firesquid-light.svg" alt="FireSquid" /></picture></a>
+<a href="https://github.com/zeitgeistpm/zeitgeist-subsquid/pull/478"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/links/indexer-arrowsquid-dark.svg" /><img height="36" src="assets/links/indexer-arrowsquid-light.svg" alt="ArrowSquid" /></picture></a>
+<a href="https://github.com/zeitgeistpm/zeitgeist-subsquid/pull/372"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/links/indexer-alerts-dark.svg" /><img height="36" src="assets/links/indexer-alerts-light.svg" alt="Alerts" /></picture></a></p>
+<p><b>Kahwa</b><br />
+<a href="https://github.com/saboonikhil/kahwa/blob/main/src/services/whatsappLinkService.ts"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/links/kahwa-session-handling-dark.svg" /><img height="36" src="assets/links/kahwa-session-handling-light.svg" alt="Session handling" /></picture></a></p>
+<p><b>Safeguards</b><br />
+<a href="https://github.com/zeitgeistpm/zeitgeist/pull/1343"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/links/safeguards-permissions-dark.svg" /><img height="36" src="assets/links/safeguards-permissions-light.svg" alt="Permissions" /></picture></a>
+<a href="https://github.com/saboonikhil/kahwa/blob/main/src/config/workflowUploads.ts"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/links/safeguards-uploads-dark.svg" /><img height="36" src="assets/links/safeguards-uploads-light.svg" alt="Uploads" /></picture></a>
+<a href="https://github.com/saboonikhil/kahwa/blob/main/src/server.ts"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/links/safeguards-dry-runs-dark.svg" /><img height="36" src="assets/links/safeguards-dry-runs-light.svg" alt="Dry runs" /></picture></a>
+<a href="https://github.com/saboonikhil/kahwa/blob/main/src/services/workflowInboundAutomation.ts"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/links/safeguards-logs-dark.svg" /><img height="36" src="assets/links/safeguards-logs-light.svg" alt="Logs" /></picture></a></p>
+<p><b>More repos</b><br />
+<a href="https://github.com/saboonikhil/Drag-User"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/links/more-repos-drag-rider-dark.svg" /><img height="36" src="assets/links/more-repos-drag-rider-light.svg" alt="Drag rider" /></picture></a>
+<a href="https://github.com/saboonikhil/Drag-Partner"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/links/more-repos-drag-operator-dark.svg" /><img height="36" src="assets/links/more-repos-drag-operator-light.svg" alt="Drag operator" /></picture></a>
+<a href="https://github.com/zeitgeistpm/sdk-next"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/links/more-repos-sdk-next-dark.svg" /><img height="36" src="assets/links/more-repos-sdk-next-light.svg" alt="sdk-next" /></picture></a>
+<a href="https://github.com/zeitgeistpm/ui"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/links/more-repos-zeitgeist-ui-dark.svg" /><img height="36" src="assets/links/more-repos-zeitgeist-ui-light.svg" alt="Zeitgeist UI" /></picture></a></p>
 </details>
 </details>
 
