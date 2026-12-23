@@ -31,14 +31,10 @@ Balance changes [collect in memory](https://github.com/zeitgeistpm/zeitgeist-sub
 <details>
 <summary><b>How it held up for years</b></summary>
 
-```mermaid
-flowchart TD
-  A[Chain events] --> B[Decode by runtime version]
-  B --> C[Collect changes in memory]
-  C --> D[(PostgreSQL)]
-  D --> E[GraphQL API]
-  E --> F[Apps, SDK and alerts]
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/pipeline-dark.svg" />
+  <img width="344" src="assets/pipeline-light.svg" alt="Chain events are decoded by runtime version, batched in memory, stored in PostgreSQL, and served over GraphQL to apps, the SDK and alerts." />
+</picture>
 
 - Decodes events from 20+ runtime versions.
 - Survived two framework migrations: [FireSquid](https://github.com/zeitgeistpm/zeitgeist-subsquid/pull/166) and [ArrowSquid](https://github.com/zeitgeistpm/zeitgeist-subsquid/pull/478).
