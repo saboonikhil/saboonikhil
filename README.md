@@ -1,11 +1,9 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg" />
-    <img width="100%" src="assets/header-light.svg" alt="Nikhil Saboo. End-to-end systems where small agents do focused work. 433 merged pull requests, 96% merge rate, nearly 4 years on one production indexer, 83 pull requests reviewed." />
+    <img width="100%" src="assets/header-light.svg" alt="Nikhil Saboo. End-to-end systems, from data to interface, where focused AI agents work within clear limits. 433 merged pull requests, 96% merge rate, nearly 4 years on one production indexer, 83 pull requests reviewed." />
   </picture>
 </p>
-
-<p align="center">I build the whole path, from data to interface, so focused AI agents can take on narrow jobs within clear limits.</p>
 
 <p align="right">
   <img alt="Profile views" src="https://komarev.com/ghpvc/?username=saboonikhil&label=Profile%20views&color=2F81F7&style=for-the-badge" />
