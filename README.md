@@ -1,78 +1,99 @@
 <p align="center">
-  <img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=12&height=180&section=header&text=Nikhil%20Saboo&fontSize=42&fontAlignY=32&desc=sensors%20%E2%86%92%20APIs%20%E2%86%92%20interfaces&descSize=16&descAlignY=52&animation=fadeIn" alt="Nikhil Saboo" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg" />
+    <img width="100%" src="assets/header-light.svg" alt="Nikhil Saboo. End-to-end systems where small agents do focused work. 433 merged pull requests, 96% merge rate, nearly 4 years on one production indexer, 83 pull requests reviewed." />
+  </picture>
 </p>
 
-<img align="left" width="48" height="48" alt="" src="assets/kahwa-logo.svg#gh-light-mode-only" />
-<img align="left" width="48" height="48" alt="" src="assets/kahwa-logo-dark.svg#gh-dark-mode-only" />
-<img align="right" alt="Profile views" src="https://komarev.com/ghpvc/?username=saboonikhil&label=Profile%20views&color=2F81F7&style=for-the-badge" />
-<br clear="both" />
+<p align="center">I build the whole path, from data to interface, so focused AI agents can take on narrow jobs within clear limits.</p>
 
-### Hi, I'm Nikhil Saboo
-
-[![Typing SVG](https://readme-typing-svg.demolab.com?font=Inter&weight=600&size=22&pause=900&color=2F81F7&center=false&vCenter=true&width=640&height=36&lines=Full+stack+engineer+building+complete+systems;APIs%2C+UIs%2C+and+data+that+meet+in+the+middle;Shipping+tools+you+can+run+on+your+own+infra)](https://git.io/typing-svg)
-
-I build **complete paths**: data in, domain logic in the middle, interfaces people can operate. Clear UX, durable backends, and software that stays under *your* control when that matters.
-
-**Now:** deep on the featured project below. Collaborators and sharp feedback welcome.
-
----
-
-### How the work connects
-
-Same shape across domains: **intake → logic → surface**.
-
-| Thread | Repos | Idea |
-|---|---|---|
-| **Messaging** | [Kahwa](https://github.com/saboonikhil/kahwa) | Own the chat plane from session to inbox (featured below) |
-| **Ride ops** | [Drag-API](https://github.com/saboonikhil/Drag-API) · [Drag-User](https://github.com/saboonikhil/Drag-User) · [Drag-Partner](https://github.com/saboonikhil/Drag-Partner) | Ride-sharing stack: Express API, Android rider app, and Android partner/admin app |
-| **Health & sensing** | [Gait-Assessment](https://github.com/saboonikhil/Gait-Assessment) · [Medicent](https://github.com/saboonikhil/Medicent) | Wearable pressure/gyro into gait phases; doctor and patient portal for appointments and records |
-
----
-
-### Featured
+<p align="right">
+  <img alt="Profile views" src="https://komarev.com/ghpvc/?username=saboonikhil&label=Profile%20views&color=2F81F7&style=for-the-badge" />
+</p>
 
 <table>
 <tr>
-<td>
+<td width="50%" valign="top">
 
-#### [Kahwa](https://github.com/saboonikhil/kahwa)
-*WhatsApp Web desk you host yourself*
+### ⛓️ [Zeitgeist indexer](https://github.com/saboonikhil/zeitgeist-subsquid)
 
-Pair a session, work the inbox, then wire **workflows**: scheduled outbound, inbound replies, receipt acks. One tenant. No login wall. Runs on your machine.
+<sub>2021–2025 · 340+ merged PRs</sub>
 
-**Stack:** TypeScript · Node.js · PostgreSQL · Prisma · whatsapp-web.js
+Turns raw blockchain events into the balances and prices a prediction market runs on.
 
-```bash
-git clone https://github.com/saboonikhil/kahwa.git && cd kahwa && npm install && npm run dev:local
+- **Checked against the chain.** [Scripts](https://github.com/saboonikhil/zeitgeist-subsquid/tree/main/scripts/validate) compare every indexed balance with the source.
+- **Pays out within limits.** A [bot](https://github.com/zeitgeistpm/zeitgeist-subsquid/pull/397) checks each deposit, pays an account once, and stops at a daily cap.
+
+<details>
+<summary><b>The rollback story</b></summary>
+
+Balance changes [collect in memory](https://github.com/zeitgeistpm/zeitgeist-subsquid/pull/352) and are written once per batch. I [extended that to token balances](https://github.com/zeitgeistpm/zeitgeist-subsquid/pull/399), [reverted it](https://github.com/zeitgeistpm/zeitgeist-subsquid/pull/404) the next day, and [shipped it again](https://github.com/zeitgeistpm/zeitgeist-subsquid/pull/408) under two weeks later. The fix saved balances before the handlers that needed them ran.
+
+</details>
+<details>
+<summary><b>How it held up for years</b></summary>
+
+```mermaid
+flowchart TD
+  A[Chain events] --> B[Decode by runtime version]
+  B --> C[Collect changes in memory]
+  C --> D[(PostgreSQL)]
+  D --> E[GraphQL API]
+  E --> F[Apps, SDK and alerts]
 ```
 
-[Repo](https://github.com/saboonikhil/kahwa) · [Issues](https://github.com/saboonikhil/kahwa/issues) · [License](https://github.com/saboonikhil/kahwa/blob/main/LICENSE)
+- Decodes events from 20+ runtime versions.
+- Survived two framework migrations: [FireSquid](https://github.com/zeitgeistpm/zeitgeist-subsquid/pull/166) and [ArrowSquid](https://github.com/zeitgeistpm/zeitgeist-subsquid/pull/478).
+- Alerts [remember what they sent](https://github.com/zeitgeistpm/zeitgeist-subsquid/pull/372) and skip repeats.
+- On the chain itself, I [updated the permissions](https://github.com/zeitgeistpm/zeitgeist/pull/1343) that let a delegated account trade.
 
+</details>
+
+<br />
+</td>
+<td width="50%" valign="top">
+
+### 💬 [Kahwa](https://github.com/saboonikhil/kahwa)
+
+<sub>Self-hosted · Session to dashboard</sub>
+
+An inbox that answers customers for you and knows when to stay quiet.
+
+- **Steps aside for people.** [Auto-replies](https://github.com/saboonikhil/kahwa/blob/main/src/services/workflowInboundAutomation.ts) go silent for 24h after a manual reply.
+- **Acts only with approval.** Workflows run after publishing, stick to one job, and log why they acted or held back.
+
+<details>
+<summary><b>When it decides to reply</b></summary>
+
+- Only answers one-to-one chats.
+- Waits for 30 quiet seconds.
+- Replies at most once every 5 minutes per chat.
+- Ignores older messages after a restart.
+- Can be dry-run in development before anything is sent.
+
+</details>
+<details>
+<summary><b>How it stays up</b></summary>
+
+- The [session](https://github.com/saboonikhil/kahwa/blob/main/src/services/whatsappLinkService.ts) retries with backoff and restores on boot.
+- Chats load in the background and stream to the dashboard.
+- After a failed chat sync, it holds off before retrying.
+
+</details>
+
+<br />
 </td>
 </tr>
 </table>
 
----
-
-### Stack
-
-<p>
-  <a href="https://skillicons.dev">
-    <img src="https://skillicons.dev/icons?i=ts,js,nodejs,react,angular,postgres,mongodb,prisma,docker,python,linux,git" alt="Skill icons" />
-  </a>
+<p align="center">
+  <b>Also built</b> &nbsp;·&nbsp; 🚕 Drag ride booking: <a href="https://github.com/saboonikhil/Drag-API">API</a>, <a href="https://github.com/saboonikhil/Drag-User">rider</a>, <a href="https://github.com/saboonikhil/Drag-Partner">operator</a> &nbsp;·&nbsp; 🧰 Zeitgeist SDK and app: <a href="https://github.com/zeitgeistpm/tools">tools</a>, <a href="https://github.com/zeitgeistpm/sdk-next">sdk-next</a>, <a href="https://github.com/zeitgeistpm/ui">ui</a>
 </p>
-
----
 
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://github-profile-summary-cards.vercel.app/api/cards/stats?username=saboonikhil&theme=github_dark" />
     <img src="https://github-profile-summary-cards.vercel.app/api/cards/stats?username=saboonikhil&theme=github" alt="GitHub stats" />
-  </picture>
-  &nbsp;
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=saboonikhil&theme=github_dark" />
-    <img src="https://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=saboonikhil&theme=github" alt="Top languages" />
   </picture>
 </p>
 
@@ -83,12 +104,3 @@ git clone https://github.com/saboonikhil/kahwa.git && cd kahwa && npm install &&
   </picture>
 </p>
 
----
-
-### Elsewhere
-
-[LinkedIn](https://www.linkedin.com/in/nikhilsaboo) · open to talking complete systems
-
-<p align="center">
-  <img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=12&height=100&section=footer" alt="" />
-</p>
